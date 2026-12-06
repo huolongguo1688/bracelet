@@ -198,6 +198,45 @@
   .spec div{display:flex;gap:14px}
   .spec span.k{width:52px;color:var(--ink-3);flex:none}
 
+  /* ===== 联系区块 ===== */
+  .contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;border:1px solid var(--line);background:var(--paper)}
+  .qr-side{padding:clamp(28px,4vw,46px);display:flex;flex-direction:column;align-items:center;gap:16px;background:var(--paper-2);border-right:1px solid var(--line)}
+  .qr-box{
+    width:200px;height:200px;background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+  }
+  .qr-box img{width:100%;height:100%;object-fit:contain}
+  .qr-ph{font-size:12px;color:var(--ink-3);text-align:center;line-height:1.9;padding:16px}
+  .qr-cap{font-size:12px;color:var(--ink-3);letter-spacing:.06em;text-align:center;line-height:1.9}
+  .ct-side{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+  .ct-side h3{font-size:clamp(19px,2.2vw,24px)}
+  .wx-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .wx-id{
+    font-family:"Noto Serif SC",serif;font-size:clamp(20px,3vw,28px);letter-spacing:.06em;
+    color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:4px;
+  }
+  .wx-copy{
+    border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;
+    padding:7px 18px;font-size:12.5px;cursor:pointer;transition:.3s;font-family:inherit;
+  }
+  .wx-copy:hover{background:var(--ink);color:var(--paper)}
+  .ct-note{font-size:13px;color:var(--ink-2);line-height:2}
+  .ct-list{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .ct-list span{font-size:12.5px;color:var(--ink-3);display:flex;gap:9px;align-items:flex-start}
+  .ct-list span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--brass);margin-top:9px;flex:none}
+
+  /* ===== 右下角浮动咨询 ===== */
+  .float-wx{
+    position:fixed;right:20px;bottom:22px;z-index:50;
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--paper);border:none;border-radius:999px;
+    padding:12px 20px;font-size:13px;cursor:pointer;font-family:inherit;
+    box-shadow:0 10px 28px rgba(30,28,25,.22);transition:.3s;
+  }
+  .float-wx:hover{transform:translateY(-2px);background:#332F29}
+  .btn-line{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--paper)}
+
   /* ===== 提示 ===== */
   .toast{
     position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);z-index:90;
@@ -218,6 +257,9 @@
     section{padding:60px 0}
     .modal-box{grid-template-columns:1fr}
     .modal-box img{min-height:240px;max-height:300px}
+    .contact{grid-template-columns:1fr}
+    .qr-side{border-right:none;border-bottom:1px solid var(--line)}
+    .float-wx{right:14px;bottom:14px;padding:11px 18px}
   }
 </style>
 </head>
@@ -235,8 +277,8 @@
     <nav class="menu">
       <a href="#goods">全部商品</a>
       <a href="#mix">叠戴搭配</a>
-      <a href="#about">关于我们</a>
       <a href="#about">发货与售后</a>
+      <a href="#contact">微信咨询</a>
     </nav>
     <button class="cart-btn" onclick="openCart()">
       <span>咨询清单</span>
@@ -254,7 +296,7 @@
     <p>星月菩提、小叶紫檀、和田玉珠，配黄铜与 925 银的隔珠、扣头、延长链。手工穿串，可按腕围定制，也可单独挑配件。</p>
     <div class="hero-actions">
       <a class="btn btn-solid" href="#goods">看看成品</a>
-      <a class="btn btn-ghost" href="#about">怎么买 / 怎么发货</a>
+      <a class="btn btn-ghost" href="#contact">加微信咨询</a>
     </div>
   </div>
 </div>
@@ -327,7 +369,39 @@
         <div class="info-row"><span class="k">发货时间</span><span class="v">现货 24 小时内；定制款 3–5 个工作日</span></div>
         <div class="info-row"><span class="k">运费</span><span class="v">满 199 包邮，未满收 12 元</span></div>
         <div class="info-row"><span class="k">售后</span><span class="v">非定制七天可退换；断绳一年内免费重穿</span></div>
-        <div class="info-row"><span class="k">联系方式</span><span class="v">微信：sushengji_01（示例，请替换为你自己的）</span></div>
+        <div class="info-row"><span class="k">联系方式</span><span class="v">微信 13380286963（点下方“微信咨询”可一键复制）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：联系方式 ===== -->
+<section id="contact" style="background:var(--paper-2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>加微信，直接问</h2>
+      <span class="desc">款式、尺寸、改配件、发货时间，都可以直接聊。白天在忙手上的活，看到会尽快回。</span>
+    </div>
+    <div class="contact">
+      <div class="qr-side">
+        <div class="qr-box">
+          <img src="assets/qr.jpg" alt="微信二维码" onerror="this.style.display='none';document.getElementById('qrPh').style.display='block'">
+          <div class="qr-ph" id="qrPh" style="display:none">把你的微信二维码图片<br>命名为 <b>qr.jpg</b><br>上传到 assets 目录即可</div>
+        </div>
+        <span class="qr-cap">微信扫码添加<br>备注一下“手串”通过更快</span>
+      </div>
+      <div class="ct-side">
+        <h3>微信号</h3>
+        <div class="wx-line">
+          <span class="wx-id" id="wxId">13380286963</span>
+          <button class="wx-copy" onclick="copyWechat()">复制微信号</button>
+        </div>
+        <p class="ct-note">先复制微信号，在微信里搜“添加朋友”粘贴就能找到。也可以直接扫左边的二维码。</p>
+        <div class="ct-list">
+          <span>加好友后备注想要的款式与你手腕一圈的厘米数，我给报价。</span>
+          <span>现货当天可以发；定制款确认款式后排期，一般 3–5 天。</span>
+          <span>支持顺丰到付或微信转账，满 199 包邮。</span>
+        </div>
       </div>
     </div>
   </div>
@@ -340,7 +414,7 @@
       <div class="foot-note" style="margin-top:14px">手工手串 · 小五金配饰 · 按腕围定制</div>
     </div>
     <div class="foot-note">
-      <b>说明：</b>本页为静态展示演示站，商品、价格、微信与地址均为示例内容，请替换为你的真实信息后再上线收款。<br>
+      <b>说明：</b>本页为静态展示站，商品图为示例，下单与收款通过微信沟通完成，页面不收集地址与支付信息。<br>
       © 2026 素绳记 · 页面托管于 GitHub Pages
     </div>
   </div>
@@ -371,14 +445,22 @@
       <p class="modal-desc" id="mDesc">—</p>
       <div class="spec" id="mSpec"></div>
       <button class="btn-dark" id="mAdd" style="margin-top:8px">加入咨询清单</button>
+      <a class="btn-dark btn-line" id="mBuy" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:none">直接下单</a>
+      <button class="btn-dark btn-line" onclick="copyList()" style="margin-top:0">复制清单，发微信</button>
     </div>
   </div>
 </div>
+
+<!-- ===== 右下角固定咨询入口 ===== -->
+<button class="float-wx" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">微信咨询 · 13380286963</button>
 
 <div class="toast" id="toast">已加入清单</div>
 
 <script>
 // ===== 商品数据（改成你的真实商品即可） =====
+// 想给某件商品加“直接下单”按钮，就在该商品里补一行：
+//   shopUrl:'https://你的店铺链接'
+// 没有 shopUrl 的商品不会显示下单按钮，只显示“加入咨询清单”。
 const PRODUCTS = [
   {
     id:'p1', cat:'bracelet', tag:'现货',
@@ -472,6 +554,14 @@ function openDetail(id){
   document.getElementById('mSpec').innerHTML = p.spec
     .map(([k,v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   document.getElementById('mAdd').onclick = () => { addToCart(p.id); closeAll(); openCart(); };
+  const buy = document.getElementById('mBuy');
+  if(p.shopUrl){
+    buy.href = p.shopUrl;
+    buy.style.display = 'block';
+  } else {
+    buy.style.display = 'none';
+    buy.removeAttribute('href');
+  }
   document.getElementById('modal').classList.add('on');
   document.body.style.overflow = 'hidden';
 }
@@ -530,6 +620,17 @@ function closeAll(){
   document.getElementById('mask').classList.remove('on');
   document.getElementById('modal').classList.remove('on');
   document.body.style.overflow = '';
+}
+
+// ===== 复制微信号 =====
+function copyWechat(){
+  const id = document.getElementById('wxId').textContent.trim();
+  const done = () => toast('已复制微信号：' + id + '，去微信添加吧');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(id).then(done).catch(() => fallbackCopy(id, done));
+  } else {
+    fallbackCopy(id, done);
+  }
 }
 
 // ===== 复制清单 =====
